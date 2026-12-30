@@ -20,9 +20,11 @@ Or use the Makefile:
 make                                   # list targets and lessons
 make run-01-load-package               # run one lesson
 make run LESSON=01-load-package        # equivalent (run via variable)
-make lessons                           # run every lesson
+make lessons                           # run every lesson in order
 make check                             # gofmt check + build + vet
 make generate                          # regenerate sample/zz_generated_string.go
+make fmt                               # gofmt all sources in place
+make vet                               # go vet all packages
 ```
 
 ## Why `go/types`?
