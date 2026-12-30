@@ -1,6 +1,6 @@
 # Lesson 10 — Capstone: code generation from types
 
-**Source:** [`main.go`](main.go) · **Run:** `go run ./lessons/10-codegen`
+**Source:** [`main.go`](main.go) · **Run:** `make run-10-codegen`
 
 ## What you'll learn
 

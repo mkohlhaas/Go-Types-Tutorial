@@ -10,10 +10,6 @@ what it finds. Every lesson directory has its own `README.md` explaining the
 goal, the key APIs, the output, and things to try. No test suite — just run a
 lesson and read its output alongside its comments.
 
-```sh
-go run ./lessons/01-load-package
-```
-
 Or use the Makefile:
 
 ```sh
@@ -87,16 +83,16 @@ pkg.Fset                  // *token.FileSet for positions
 
 | # | Run | What it teaches | Key APIs | README |
 | --- | --- | --- | --- | --- |
-| 01 | `go run ./lessons/01-load-package` | Load and type-check a package; list its imports and package scope | `packages.Load`, `Package.Types`, `Scope.Names`, `TypesSizes` | [01](lessons/01-load-package/README.md) |
-| 02 | `go run ./lessons/02-identifiers` | Map every identifier to its object and type by walking syntax | `Info.Defs`, `Uses`, `Types`, `ast.Inspect` | [02](lessons/02-identifiers/README.md) |
-| 03 | `go run ./lessons/03-types` | Named vs underlying types; composite types; identity and convertibility | `Named.Underlying`, `Struct.Field`, `Identical`, `AssignableTo`, `ConvertibleTo` | [03](lessons/03-types/README.md) |
-| 04 | `go run ./lessons/04-objects-scopes` | Concrete object kinds, constant values, lexical scopes | `*types.Var`, `*types.Const`, `*types.Func`, `Info.Scopes` | [04](lessons/04-objects-scopes/README.md) |
-| 05 | `go run ./lessons/05-structs-methods` | Struct fields and tags; value vs pointer method sets; promoted selectors; addressability | `Struct.Tag`, `NewMethodSet`, `LookupFieldOrMethod` | [05](lessons/05-structs-methods/README.md) |
-| 06 | `go run ./lessons/06-interfaces` | Interface method lists, `Implements`, assignability, empty interface, constraint satisfaction | `*types.Interface`, `Implements`, `AssignableTo`, `Satisfies` | [06](lessons/06-interfaces/README.md) |
-| 07 | `go run ./lessons/07-selections` | The meaning of `x.f`: field, method value, method expression; promotion index paths | `Info.Selections`, `Selection.Kind`, `Index`, `Indirect`, `Recv` | [07](lessons/07-selections/README.md) |
-| 08 | `go run ./lessons/08-generics` | Type parameters, instantiation, substituted method sets, constraints and unions | `Named.TypeParams`, `TypeArgs`, `Instantiate`, `*types.Union` | [08](lessons/08-generics/README.md) |
-| 09 | `go run ./lessons/09-own-checker` | What `go/packages` does for you: parse, import, check, collect info, recover from errors | `parser.ParseFile`, `types.Config.Check`, `types.Importer` | [09](lessons/09-own-checker/README.md) |
-| 10 | `go run ./lessons/10-codegen` | Capstone: generate `String()` methods for marked structs from type information | `Info.Defs`, `Struct.Field`, `format.Source`, `go/ast` doc comments | [10](lessons/10-codegen/README.md) |
+| 01 | `make run-01-load-package` | Load and type-check a package; list its imports and package scope | `packages.Load`, `Package.Types`, `Scope.Names`, `TypesSizes` | [01](lessons/01-load-package/README.md) |
+| 02 | `make run-02-identifiers` | Map every identifier to its object and type by walking syntax | `Info.Defs`, `Uses`, `Types`, `ast.Inspect` | [02](lessons/02-identifiers/README.md) |
+| 03 | `make run-03-types` | Named vs underlying types; composite types; identity and convertibility | `Named.Underlying`, `Struct.Field`, `Identical`, `AssignableTo`, `ConvertibleTo` | [03](lessons/03-types/README.md) |
+| 04 | `make run-04-objects-scopes` | Concrete object kinds, constant values, lexical scopes | `*types.Var`, `*types.Const`, `*types.Func`, `Info.Scopes` | [04](lessons/04-objects-scopes/README.md) |
+| 05 | `make run-05-structs-methods` | Struct fields and tags; value vs pointer method sets; promoted selectors; addressability | `Struct.Tag`, `NewMethodSet`, `LookupFieldOrMethod` | [05](lessons/05-structs-methods/README.md) |
+| 06 | `make run-06-interfaces` | Interface method lists, `Implements`, assignability, empty interface, constraint satisfaction | `*types.Interface`, `Implements`, `AssignableTo`, `Satisfies` | [06](lessons/06-interfaces/README.md) |
+| 07 | `make run-07-selections` | The meaning of `x.f`: field, method value, method expression; promotion index paths | `Info.Selections`, `Selection.Kind`, `Index`, `Indirect`, `Recv` | [07](lessons/07-selections/README.md) |
+| 08 | `make run-08-generics` | Type parameters, instantiation, substituted method sets, constraints and unions | `Named.TypeParams`, `TypeArgs`, `Instantiate`, `*types.Union` | [08](lessons/08-generics/README.md) |
+| 09 | `make run-09-own-checker` | What `go/packages` does for you: parse, import, check, collect info, recover from errors | `parser.ParseFile`, `types.Config.Check`, `types.Importer` | [09](lessons/09-own-checker/README.md) |
+| 10 | `make run-10-codegen` | Capstone: generate `String()` methods for marked structs from type information | `Info.Defs`, `Struct.Field`, `format.Source`, `go/ast` doc comments | [10](lessons/10-codegen/README.md) |
 
 ### The sample package
 
@@ -127,7 +123,7 @@ field types reported by `go/types`, not from reflection:
 | everything else | `%v` (uses `String()` if the type has one) |
 
 ```sh
-go run ./lessons/10-codegen
+make run-10-codegen
 ```
 
 The generated, gofmt-clean source goes to stdout (the status line goes to

@@ -1,6 +1,6 @@
 # Lesson 05 — Structs, method sets and lookup
 
-**Source:** [`main.go`](main.go) · **Run:** `go run ./lessons/05-structs-methods`
+**Source:** [`main.go`](main.go) · **Run:** `make run-05-structs-methods`
 
 ## What you'll learn
 

@@ -1,6 +1,6 @@
 # Lesson 07 — Selections: what `x.f` means
 
-**Source:** [`main.go`](main.go) · **Run:** `go run ./lessons/07-selections`
+**Source:** [`main.go`](main.go) · **Run:** `make run-07-selections`
 
 ## What you'll learn
 

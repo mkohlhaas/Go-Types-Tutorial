@@ -1,6 +1,6 @@
 # Lesson 09 — Running the type checker yourself
 
-**Source:** [`main.go`](main.go) · **Run:** `go run ./lessons/09-own-checker`
+**Source:** [`main.go`](main.go) · **Run:** `make run-09-own-checker`
 
 ## What you'll learn
 

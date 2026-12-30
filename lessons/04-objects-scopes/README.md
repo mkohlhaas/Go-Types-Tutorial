@@ -1,6 +1,6 @@
 # Lesson 04 — Objects and scopes
 
-**Source:** [`main.go`](main.go) · **Run:** `go run ./lessons/04-objects-scopes`
+**Source:** [`main.go`](main.go) · **Run:** `make run-04-objects-scopes`
 
 ## What you'll learn
 

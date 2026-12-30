@@ -1,6 +1,6 @@
 # Lesson 08 — Generics
 
-**Source:** [`main.go`](main.go) · **Run:** `go run ./lessons/08-generics`
+**Source:** [`main.go`](main.go) · **Run:** `make run-08-generics`
 
 ## What you'll learn
 

@@ -1,6 +1,6 @@
 # Lesson 01 — Loading a package
 
-**Source:** [`main.go`](main.go) · **Run:** `go run ./lessons/01-load-package`
+**Source:** [`main.go`](main.go) · **Run:** `make run-01-load-package`
 
 ## What you'll learn
 

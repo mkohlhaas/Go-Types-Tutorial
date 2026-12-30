@@ -1,6 +1,6 @@
 # Lesson 03 — Types and underlying types
 
-**Source:** [`main.go`](main.go) · **Run:** `go run ./lessons/03-types`
+**Source:** [`main.go`](main.go) · **Run:** `make run-03-types`
 
 ## What you'll learn
 

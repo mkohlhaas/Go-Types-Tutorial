@@ -1,6 +1,6 @@
 # Lesson 06 — Interfaces and satisfaction
 
-**Source:** [`main.go`](main.go) · **Run:** `go run ./lessons/06-interfaces`
+**Source:** [`main.go`](main.go) · **Run:** `make run-06-interfaces`
 
 ## What you'll learn
 

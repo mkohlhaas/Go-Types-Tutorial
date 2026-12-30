@@ -1,6 +1,6 @@
 # Lesson 02 — Identifiers: definitions and uses
 
-**Source:** [`main.go`](main.go) · **Run:** `go run ./lessons/02-identifiers`
+**Source:** [`main.go`](main.go) · **Run:** `make run-02-identifiers`
 
 ## What you'll learn
 

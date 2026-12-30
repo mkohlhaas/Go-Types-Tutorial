@@ -21,7 +21,7 @@
 //
 // Run it from anywhere:
 //
-//	go run ./lessons/10-codegen
+//	make run-10-codegen
 //
 // The generated file is printed to stdout; a status line goes to stderr,
 // so stdout stays valid, gofmt-formatted Go.
