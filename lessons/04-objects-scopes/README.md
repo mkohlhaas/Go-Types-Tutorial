@@ -1,0 +1,62 @@
+# Lesson 04 — Objects and scopes
+
+**Source:** [`main.go`](main.go) · **Run:** `go run ./lessons/04-objects-scopes`
+
+## What you'll learn
+
+- The concrete kinds of `types.Object`: `*types.Var`, `*types.Const`,
+  `*types.Func`, `*types.TypeName`, `*types.PkgName`.
+- How constants carry their value (`constant.Value`).
+- Lexical scopes: package, file, function and block scopes, walked through
+  `types.Info.Scopes`.
+
+## Key APIs
+
+`types.Object`, `types.Scope.Names`, `Scope.Lookup`, `Scope.Parent`,
+`Info.Scopes`, `*types.Const.Val`, `constant.Value.ExactString`,
+`*types.Signature`.
+
+## What the output shows
+
+```text
+== package scope, detailed ==
+Circle     type    Circle
+Counter    type    Counter
+Draw       func    func(w io.Writer, shapes ...Shape) error
+Join       var     type=func(elems []string, sep string) string
+MaxShapes  const   value=16 type=untyped int
+Pi         const   value=314159/100000 type=untyped float
+Stack      type    Stack[T any]
+Sum        func    func[T Number](xs ...T) T
+...
+
+== inner scopes (excluding the package scope) ==
+line  10 col  1 (file scope):
+    fmt      package fmt
+    io       package io
+    strings  package strings
+line 31 col  1 (block/function scope):
+    p        var   Point
+...
+line 106 col  1 (block/function scope):
+    T        type  T
+    s        var   *Stack[T]
+    v        var   T
+```
+
+The scope tree starts at the universe scope (predeclared identifiers),
+contains the package scope, then one file scope per file (which is where
+imported package names live), then function scopes, then nested block scopes.
+Function scopes also contain the type parameters of generic functions.
+
+`Pi` is an untyped constant whose exact value is the rational
+`314159/100000` — go/types keeps arbitrary-precision constant values until
+they are converted or used.
+
+## Things to try
+
+- Use `scope.LookupParent("Pi", pos)` from inside a function to find which
+  enclosing scope owns a name.
+- Print `obj.Pos()` and `obj.Pkg()` for each definition.
+- Add a shadowed variable in a nested block and watch it appear in the inner
+  scope.
