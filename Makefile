@@ -9,7 +9,7 @@ help: ## List available targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / {printf "  make %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 	@echo
 	@echo "Lessons: $(LESSONS)"
-	@echo "Usage: make run-01-load-package   # or: make run LESSON=01-load-package"
+	@echo "Usage: make run-01-load-package"
 
 build: ## Compile all packages
 	$(GO) build ./...
@@ -26,7 +26,7 @@ check: ## Verify formatting, compilation and vetting
 	$(GO) build ./...
 	$(GO) vet ./...
 
-run: ## Run one lesson: make run LESSON=01-load-package (or make run-01-load-package)
+run: ## Run one lesson: make run LESSON=01-load-package
 	@test -n "$(LESSON)" || { echo "usage: make run LESSON=<name>"; echo "lessons: $(LESSONS)"; exit 1; }
 	@test -d "lessons/$(LESSON)" || { echo "no such lesson: $(LESSON)"; echo "lessons: $(LESSONS)"; exit 1; }
 	$(GO) run ./lessons/$(LESSON)
