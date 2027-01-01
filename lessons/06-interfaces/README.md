@@ -61,3 +61,17 @@ type is `int` and the union uses the `~` approximation term.
 - Compare `types.Implements` with `types.AssignableTo` for interface targets.
 - Inspect `Number.NumEmbeddeds()` and `Interface.EmbeddedType(0)` as
   `*types.Union`.
+
+## Exercises
+
+Implement the stubs in `exercise.go`; `exercise_test.go` verifies them:
+
+- `interfaceMethodNames` — method names of an interface, in go/types order.
+- `allSatisfy` — whether every type in a slice satisfies a constraint.
+
+```sh
+make exercise-06-interfaces
+```
+
+Exercise files use the `exercise` build tag, so `make test` ignores them until
+you opt in.

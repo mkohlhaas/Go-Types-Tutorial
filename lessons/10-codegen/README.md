@@ -73,3 +73,19 @@ fmt.Println(p)
 - Make the generator skip unexported fields or sort fields by name.
 - Generate a constructor `NewT(...)` with zero values, or a `Clone()` method,
   from the same field walk.
+
+## Exercises
+
+Implement the stubs in `exercise.go`; `exercise_test.go` verifies them:
+
+- `markedTypeNames` — names of marked struct types in a loaded package, in
+  source order.
+- `verbForType` — fmt verb for a field type (`%q` for strings, `%s` for slices
+  and pointers, `%v` otherwise).
+
+```sh
+make exercise-10-codegen
+```
+
+Exercise files use the `exercise` build tag, so `make test` ignores them until
+you opt in.

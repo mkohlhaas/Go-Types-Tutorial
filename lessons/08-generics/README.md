@@ -67,3 +67,20 @@ union; constraints with type terms cannot be used as ordinary value types.
   arguments are accepted.
 - Inspect `Sum`'s instantiated signature with `types.Instantiate` and variable
   length parameters.
+
+## Exercises
+
+Implement the stubs in `exercise.go`; `exercise_test.go` verifies them:
+
+- `typeParamNames` — names of a generic named type's type parameters.
+- `instantiateNamed` — instantiate a generic named type, returning an error
+  for invalid type arguments.
+- `constraintTerms` — union terms of a constraint, with `~` for approximate
+  terms.
+
+```sh
+make exercise-08-generics
+```
+
+Exercise files use the `exercise` build tag, so `make test` ignores them until
+you opt in.

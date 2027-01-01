@@ -53,3 +53,18 @@ its underlying type is `int` — hence a conversion is required.
   `*types.Slice`, `*types.Interface`, `*types.Signature`, ...
 - Compare `types.ConvertibleTo(rect, shape)` and the reverse.
 - Look at what `types.TypeString` does with `nil` vs `types.RelativeTo(pkg)`.
+
+## Exercises
+
+Implement the stubs in `exercise.go`; `exercise_test.go` verifies them:
+
+- `sameUnderlying` — whether two types have identical underlying types.
+- `fieldNames` — field names of a type's underlying struct.
+- `convertibleBothWays` — whether two types are mutually convertible.
+
+```sh
+make exercise-03-types
+```
+
+Exercise files use the `exercise` build tag, so `make test` ignores them until
+you opt in.

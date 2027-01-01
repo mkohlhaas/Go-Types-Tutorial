@@ -45,3 +45,17 @@ information; without them `pkg.TypesInfo` and `pkg.Syntax` would be empty.
   or `fmt`.
 - Print `types.ObjectString(obj, load.Rel(pkg.Types))` for every scope entry.
 - Remove `NeedTypesInfo` from the mode and see `pkg.TypesInfo` become `nil`.
+
+## Exercises
+
+Implement the stubs in `exercise.go`; `exercise_test.go` verifies them:
+
+- `importPaths` — sorted import paths of a `*packages.Package`.
+- `scopeNames` — names declared at package scope.
+
+```sh
+make exercise-01-load-package
+```
+
+Exercise files use the `exercise` build tag, so `make test` ignores them until
+you opt in.

@@ -46,3 +46,18 @@ focused — they live in the file scope and are covered in lesson 04.
 - Print only `Defs` (or only `Uses`).
 - Filter out type identifiers to see just values, variables and functions.
 - Build a `map[types.Object]int` counting how often each object is used.
+
+## Exercises
+
+Implement the stubs in `exercise.go`; `exercise_test.go` verifies them:
+
+- `defNames` — names of all objects defined in a file, in source order,
+  skipping imported package names.
+- `useCount` — number of uses of an object with a given name.
+
+```sh
+make exercise-02-identifiers
+```
+
+Exercise files use the `exercise` build tag, so `make test` ignores them until
+you opt in.

@@ -58,3 +58,17 @@ explains that setup in detail.
 - Print the type of the selector *expression* from `Info.Types[selExpr]`
   (which includes the receiver) next to `sel.Type()` (which excludes it).
 - Replace the inline snippet with a file from `sample` and run the same walk.
+
+## Exercises
+
+Implement the stubs in `exercise.go`; `exercise_test.go` verifies them:
+
+- `countSelectionKinds` — count selectors in a file by `Selection.Kind`.
+- `hasPromoted` — whether any selector resolves through an embedded field.
+
+```sh
+make exercise-07-selections
+```
+
+Exercise files use the `exercise` build tag, so `make test` ignores them until
+you opt in.

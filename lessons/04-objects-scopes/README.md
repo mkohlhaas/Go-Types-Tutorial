@@ -60,3 +60,18 @@ they are converted or used.
 - Print `obj.Pos()` and `obj.Pkg()` for each definition.
 - Add a shadowed variable in a nested block and watch it appear in the inner
   scope.
+
+## Exercises
+
+Implement the stubs in `exercise.go`; `exercise_test.go` verifies them:
+
+- `varsInScope` — sorted names of variables declared in a scope.
+- `constsInScope` — sorted names of constants declared in a scope.
+- `constExactValue` — exact value of a named constant.
+
+```sh
+make exercise-04-objects-scopes
+```
+
+Exercise files use the `exercise` build tag, so `make test` ignores them until
+you opt in.

@@ -61,3 +61,18 @@ Points to notice:
 - Pass `Config.Error` to collect all errors from a file with several mistakes.
 - Type-check two files in the same package at once and check that they share
   a package scope.
+
+## Exercises
+
+Implement the stubs in `exercise.go`; `exercise_test.go` verifies them:
+
+- `checkSource` — parse and type-check a source string, returning the package
+  and populated `types.Info` (including partial info on errors).
+- `requestedImports` — sorted import paths requested from the importer.
+
+```sh
+make exercise-09-own-checker
+```
+
+Exercise files use the `exercise` build tag, so `make test` ignores them until
+you opt in.

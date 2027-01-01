@@ -65,3 +65,17 @@ Key points:
   methods have value receivers.
 - Pass `nil` instead of `pkg.Types` as the package argument and see unexported
   `label` disappear.
+
+## Exercises
+
+Implement the stubs in `exercise.go`; `exercise_test.go` verifies them:
+
+- `methodNames` — method names in a type's method set.
+- `fieldTags` — map of struct field names to their tags.
+
+```sh
+make exercise-05-structs-methods
+```
+
+Exercise files use the `exercise` build tag, so `make test` ignores them until
+you opt in.

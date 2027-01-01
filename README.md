@@ -11,12 +11,19 @@ goal, the key APIs, the output, and things to try. Run a lesson and read its
 output alongside its comments; `make test` checks the key claims of each
 lesson and that the generated file is up to date.
 
+Every lesson also has an optional `exercise.go` / `exercise_test.go` pair
+carrying the `exercise` build tag: implement the stubs in `exercise.go`, then
+run `make exercise-01-load-package` (or `make exercises` for all of them).
+The exercise files are excluded from `make test` until you opt in with the tag.
+
 Or use the Makefile:
 
 ```sh
 make                                   # list targets and lessons
 make run-01-load-package               # run one lesson
 make lessons                           # run every lesson in order
+make exercise-01-load-package          # run one lesson's exercise tests
+make exercises                         # run every lesson's exercise tests
 make check                             # gofmt check + build + vet + test
 make test                              # run the test suite
 make generate                          # regenerate sample/zz_generated_string.go
@@ -51,7 +58,7 @@ and records all of it in a `types.Info` you can query.
 ```text
 .
 ├── go.mod
-├── Makefile                    # make run-<lesson>/lessons/check/test/generate
+├── Makefile                    # make run-<lesson>/exercise-<lesson>/lessons/check/test/generate
 ├── sample/                     # the package every lesson analyzes
 │   ├── sample.go
 │   └── zz_generated_string.go  # produced by lessons/10-codegen

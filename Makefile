@@ -1,15 +1,17 @@
 GO ?= go
 LESSONS := $(sort $(notdir $(wildcard lessons/*)))
+EXERCISE_TARGETS := $(addprefix exercise-,$(LESSONS))
 
 .DEFAULT_GOAL := help
-.PHONY: help build vet fmt check test lessons generate tidy
-.PHONY: $(foreach lesson,$(LESSONS),run-$(lesson))
+.PHONY: help build vet fmt check test lessons generate tidy exercises
+.PHONY: $(foreach lesson,$(LESSONS),run-$(lesson) exercise-$(lesson))
 
 help: ## List available targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / {printf "  make %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 	@echo
 	@echo "Lessons: $(LESSONS)"
 	@echo "Usage: make run-01-load-package"
+	@echo "       make exercise-01-load-package"
 
 build: ## Compile all packages
 	$(GO) build ./...
@@ -37,11 +39,19 @@ lessons: ## Run every lesson in order (output discarded)
 	done
 	@echo "all lessons ran"
 
+exercises: ## Run every exercise test (stubs fail until implemented)
+	@for lesson in $(LESSONS); do \
+		echo "==> $$lesson"; \
+		$(GO) test -tags exercise ./lessons/$$lesson || exit 1; \
+	done
+	@echo "all exercises passed"
+
 generate: ## Regenerate sample/zz_generated_string.go via lesson 10
 	$(GO) run ./lessons/10-codegen > /dev/null
 
 tidy: ## Tidy go.mod and go.sum
 	$(GO) mod tidy
 
-# Convenience target per lesson: make run-01-load-package
+# Convenience targets per lesson: make run-01-load-package / make exercise-01-load-package
 $(foreach lesson,$(LESSONS),$(eval run-$(lesson): ; $(GO) run ./lessons/$(lesson)))
+$(foreach lesson,$(LESSONS),$(eval exercise-$(lesson): ; $(GO) test -tags exercise ./lessons/$(lesson)))
