@@ -16,6 +16,8 @@ import (
 	"go/parser"
 	"go/token"
 	"go/types"
+	"io"
+	"os"
 )
 
 // goodSrc is a well-typed self-contained package that imports two
@@ -48,21 +50,27 @@ var Count int = "not a number"
 `
 
 func main() {
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, "09-own-checker:", err)
+		os.Exit(1)
+	}
+}
+
+func run(w io.Writer) error {
 	fset := token.NewFileSet()
 
-	fmt.Println("== 1. parse the good file ==")
+	fmt.Fprintln(w, "== 1. parse the good file ==")
 	good, err := parser.ParseFile(fset, "good.go", goodSrc, parser.AllErrors)
 	if err != nil {
-		fmt.Println("parse failed:", err)
-		return
+		return err
 	}
-	fmt.Printf("parsed package %s with %d declaration(s)\n", good.Name.Name, len(good.Decls))
+	fmt.Fprintf(w, "parsed package %s with %d declaration(s)\n", good.Name.Name, len(good.Decls))
 
 	// A custom Importer that records every path the type checker asks
-	// for edges it needs. The "source" importer compiles dependencies
-	// from their source files (including the standard library), which
-	// keeps this lesson self-contained; the gc importer is faster.
-	rec := &recordingImporter{inner: importer.ForCompiler(fset, "source", nil)}
+	// for. The default importer reads the compiler's export data, which
+	// is fast; importer.ForCompiler(fset, "source", nil) would instead
+	// re-type-check dependencies from source and needs no export data.
+	rec := &recordingImporter{inner: importer.Default()}
 
 	info := &types.Info{
 		Types:      make(map[ast.Expr]types.TypeAndValue),
@@ -76,16 +84,15 @@ func main() {
 	conf := types.Config{
 		Importer: rec,
 	}
-	fmt.Println("== 2. type-check it ==")
+	fmt.Fprintln(w, "== 2. type-check it ==")
 	pkg, err := conf.Check("example.com/demo", fset, []*ast.File{good}, info)
 	if err != nil {
-		fmt.Println("type check failed:", err)
-		return
+		return err
 	}
-	fmt.Printf("checked %s, complete=%v\n", pkg.Path(), pkg.Complete())
-	fmt.Printf("importer was asked for: %v\n", rec.paths)
+	fmt.Fprintf(w, "checked %s, complete=%v\n", pkg.Path(), pkg.Complete())
+	fmt.Fprintf(w, "importer was asked for: %v\n", rec.paths)
 
-	fmt.Println("== 3. definitions collected in info.Defs ==")
+	fmt.Fprintln(w, "== 3. definitions collected in info.Defs ==")
 	qu := types.RelativeTo(pkg)
 	ast.Inspect(good, func(n ast.Node) bool {
 		id, ok := n.(*ast.Ident)
@@ -97,14 +104,14 @@ func main() {
 			return true
 		}
 		pos := fset.Position(id.Pos())
-		fmt.Printf("  %2d:%-2d %-6s %-8s %s\n", pos.Line, pos.Column,
+		fmt.Fprintf(w, "  %2d:%-2d %-6s %-8s %s\n", pos.Line, pos.Column,
 			kindOf(obj), obj.Name(), types.TypeString(obj.Type(), qu))
 		return true
 	})
 
 	// Composite literal types are recorded in info.Types even when they
 	// are not tied to a definition.
-	fmt.Println("== 4. expression types in info.Types ==")
+	fmt.Fprintln(w, "== 4. expression types in info.Types ==")
 	ast.Inspect(good, func(n ast.Node) bool {
 		lit, ok := n.(*ast.CompositeLit)
 		if !ok {
@@ -112,28 +119,28 @@ func main() {
 		}
 		tv := info.Types[lit]
 		pos := fset.Position(lit.Pos())
-		fmt.Printf("  %2d:%-2d %-20s : %s\n", pos.Line, pos.Column,
+		fmt.Fprintf(w, "  %2d:%-2d %-20s : %s\n", pos.Line, pos.Column,
 			types.ExprString(lit), types.TypeString(tv.Type, qu))
 		return true
 	})
 
-	fmt.Println("== 5. a file with a type error ==")
+	fmt.Fprintln(w, "== 5. a file with a type error ==")
 	bad, err := parser.ParseFile(fset, "bad.go", badSrc, parser.AllErrors)
 	if err != nil {
-		fmt.Println("parse failed:", err)
-		return
+		return err
 	}
 	badInfo := &types.Info{Defs: make(map[*ast.Ident]types.Object)}
 	badConf := types.Config{}
 	_, err = badConf.Check("example.com/demo", fset, []*ast.File{bad}, badInfo)
 	// Check returns the first error; the message includes position.
-	fmt.Printf("  check error: %v\n", err)
+	fmt.Fprintf(w, "  check error: %v\n", err)
 	// Partial information is still available in badInfo.
 	for id, obj := range badInfo.Defs {
 		if obj != nil {
-			fmt.Printf("  partial info: %s defined as %s\n", id.Name, kindOf(obj))
+			fmt.Fprintf(w, "  partial info: %s defined as %s\n", id.Name, kindOf(obj))
 		}
 	}
+	return nil
 }
 
 // recordingImporter wraps a real importer and remembers every import

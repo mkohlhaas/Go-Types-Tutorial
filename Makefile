@@ -2,7 +2,7 @@ GO ?= go
 LESSONS := $(sort $(notdir $(wildcard lessons/*)))
 
 .DEFAULT_GOAL := help
-.PHONY: help build vet fmt check run lessons generate tidy
+.PHONY: help build vet fmt check test lessons generate tidy
 .PHONY: $(foreach lesson,$(LESSONS),run-$(lesson))
 
 help: ## List available targets
@@ -20,16 +20,15 @@ vet: ## Run go vet on all packages
 fmt: ## Format all Go sources in place with gofmt
 	gofmt -w .
 
-check: ## Verify formatting, compilation and vetting
+check: ## Verify formatting, compilation, vetting and tests
 	@files="$$(gofmt -l .)"; \
 	if [ -n "$$files" ]; then echo "gofmt needed for:"; echo "$$files"; exit 1; fi
 	$(GO) build ./...
 	$(GO) vet ./...
+	$(GO) test ./...
 
-run: ## Run one lesson: make run LESSON=01-load-package
-	@test -n "$(LESSON)" || { echo "usage: make run LESSON=<name>"; echo "lessons: $(LESSONS)"; exit 1; }
-	@test -d "lessons/$(LESSON)" || { echo "no such lesson: $(LESSON)"; echo "lessons: $(LESSONS)"; exit 1; }
-	$(GO) run ./lessons/$(LESSON)
+test: ## Run the test suite
+	$(GO) test ./...
 
 lessons: ## Run every lesson in order (output discarded)
 	@for lesson in $(LESSONS); do \

@@ -7,8 +7,9 @@ that powers the compiler, `go vet`, `gopls`, and tools like `stringer` and
 The repository is organised as ten lessons. Each lesson is a small, runnable
 program that loads a real Go package, inspects it with `go/types`, and prints
 what it finds. Every lesson directory has its own `README.md` explaining the
-goal, the key APIs, the output, and things to try. No test suite — just run a
-lesson and read its output alongside its comments.
+goal, the key APIs, the output, and things to try. Run a lesson and read its
+output alongside its comments; `make test` checks the key claims of each
+lesson and that the generated file is up to date.
 
 Or use the Makefile:
 
@@ -16,7 +17,8 @@ Or use the Makefile:
 make                                   # list targets and lessons
 make run-01-load-package               # run one lesson
 make lessons                           # run every lesson in order
-make check                             # gofmt check + build + vet
+make check                             # gofmt check + build + vet + test
+make test                              # run the test suite
 make generate                          # regenerate sample/zz_generated_string.go
 make fmt                               # gofmt all sources in place
 make vet                               # go vet all packages
@@ -49,7 +51,7 @@ and records all of it in a `types.Info` you can query.
 ```text
 .
 ├── go.mod
-├── Makefile                    # make run/lessons/check/generate
+├── Makefile                    # make run-<lesson>/lessons/check/test/generate
 ├── sample/                     # the package every lesson analyzes
 │   ├── sample.go
 │   └── zz_generated_string.go  # produced by lessons/10-codegen

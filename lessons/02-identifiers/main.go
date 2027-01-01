@@ -9,17 +9,25 @@ package main
 import (
 	"fmt"
 	"go/ast"
-	"go/token"
 	"go/types"
+	"io"
+	"os"
+	"path/filepath"
 
 	"gotypes-tutorial/internal/load"
 )
 
 func main() {
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, "02-identifiers:", err)
+		os.Exit(1)
+	}
+}
+
+func run(w io.Writer) error {
 	pkg, err := load.Sample()
 	if err != nil {
-		fmt.Println("load failed:", err)
-		return
+		return err
 	}
 
 	info := pkg.TypesInfo // *types.Info, filled in by the type checker
@@ -28,9 +36,11 @@ func main() {
 	// pkg.Syntax is the slice of *ast.File that were type-checked.
 	// ast.Inspect visits nodes in source order, so output is stable.
 	for _, file := range pkg.Syntax {
+		// A token.Pos is just an offset into pkg.Fset and means nothing on
+		// its own; Position turns it into a file, line and column.
 		name := pkg.Fset.Position(file.Pos()).Filename
 		name = shortName(name)
-		fmt.Printf("== %s ==\n", name)
+		fmt.Fprintf(w, "== %s ==\n", name)
 
 		ast.Inspect(file, func(n ast.Node) bool {
 			id, ok := n.(*ast.Ident)
@@ -49,7 +59,7 @@ func main() {
 				}
 				pos := pkg.Fset.Position(id.Pos())
 				typ := types.TypeString(obj.Type(), quals)
-				fmt.Printf("%4d:%-3d def %-5s %-10s %s\n",
+				fmt.Fprintf(w, "%4d:%-3d def %-5s %-10s %s\n",
 					pos.Line, pos.Column, load.Kind(obj), obj.Name(), typ)
 				return true
 			}
@@ -61,32 +71,17 @@ func main() {
 				}
 				pos := pkg.Fset.Position(id.Pos())
 				typ := types.TypeString(obj.Type(), quals)
-				fmt.Printf("%4d:%-3d use %-5s %-10s %s\n",
+				fmt.Fprintf(w, "%4d:%-3d use %-5s %-10s %s\n",
 					pos.Line, pos.Column, load.Kind(obj), obj.Name(), typ)
 			}
 			return true
 		})
 	}
+	return nil
 }
 
 // shortName trims the absolute path down to its last two elements
 // (for example "sample/sample.go") so the output is machine-independent.
 func shortName(path string) string {
-	// filepath is overkill for two path elements; use token-independent
-	// splitting on '/'.
-	for i := len(path) - 1; i >= 0; i-- {
-		if path[i] != '/' {
-			continue
-		}
-		for j := i - 1; j >= 0; j-- {
-			if path[j] == '/' {
-				return path[j+1:]
-			}
-		}
-	}
-	return path
+	return filepath.Base(filepath.Dir(path)) + "/" + filepath.Base(path)
 }
-
-// Keep token imported for readers who want to compare positions:
-// token.Pos values are offsets into pkg.Fset and mean nothing on their own.
-var _ = token.NoPos

@@ -67,6 +67,10 @@ const mode = packages.NeedName |
 // Root returns the repository root directory (the one containing go.mod),
 // located by walking up from this source file, so lessons work regardless
 // of the directory they are started from.
+//
+// The source path comes from runtime.Caller, so Root does not work when
+// the binary is built with -trimpath or moved outside the module tree;
+// in that case it falls back to ".".
 func Root() string {
 	_, file, _, ok := runtime.Caller(0)
 	if !ok {

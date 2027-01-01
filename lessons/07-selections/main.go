@@ -17,6 +17,8 @@ import (
 	"go/parser"
 	"go/token"
 	"go/types"
+	"io"
+	"os"
 )
 
 const src = `package main
@@ -53,25 +55,29 @@ func use(o Outer, ptr *Outer, s Stringer) {
 `
 
 func main() {
+	if err := run(os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, "07-selections:", err)
+		os.Exit(1)
+	}
+}
+
+func run(w io.Writer) error {
 	fset := token.NewFileSet()
 	file, err := parser.ParseFile(fset, "snippet.go", src, parser.SkipObjectResolution)
 	if err != nil {
-		fmt.Println("parse failed:", err)
-		return
+		return err
 	}
 
+	// Only Selections is needed: each *types.Selection carries the
+	// receiver, object, kind, index path and resulting type.
 	info := &types.Info{
 		Selections: make(map[*ast.SelectorExpr]*types.Selection),
-		Types:      make(map[ast.Expr]types.TypeAndValue),
-		Defs:       make(map[*ast.Ident]types.Object),
-		Uses:       make(map[*ast.Ident]types.Object),
 	}
 	// No imports are used in src, so no Importer is needed.
 	conf := types.Config{}
 	pkg, err := conf.Check("main", fset, []*ast.File{file}, info)
 	if err != nil {
-		fmt.Println("type check failed:", err)
-		return
+		return err
 	}
 	qu := types.RelativeTo(pkg)
 
@@ -87,7 +93,7 @@ func main() {
 			return true
 		}
 		pos := fset.Position(selExpr.Pos())
-		fmt.Printf("%2d:%-2d %-28s kind=%-10s recv=%-14s obj=%-22s type=%s\n",
+		fmt.Fprintf(w, "%2d:%-2d %-28s kind=%-10s recv=%-14s obj=%-22s type=%s\n",
 			pos.Line, pos.Column,
 			types.ExprString(selExpr),
 			kindName(sel.Kind()),
@@ -95,9 +101,10 @@ func main() {
 			objDesc(sel.Obj(), qu),
 			types.TypeString(sel.Type(), qu),
 		)
-		fmt.Printf("      index=%v indirect=%v\n", sel.Index(), sel.Indirect())
+		fmt.Fprintf(w, "      index=%v indirect=%v\n", sel.Index(), sel.Indirect())
 		return true
 	})
+	return nil
 }
 
 func kindName(k types.SelectionKind) string {
