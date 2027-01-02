@@ -21,6 +21,9 @@ func TestRun(t *testing.T) {
 		"Point assignable to Point:     true",
 		"absolute Point: gotypes-tutorial/sample.Point",
 		"relative Point: Point",
+		"Coordinate (*types.Alias) -> Point   identical to RHS: true",
+		"Label      (*types.Alias) -> string  identical to RHS: true",
+		"Point      not an alias (*types.Named)",
 		"Rect field 0: Point   type=Point",
 		"Stack field 0: items type=[]T",
 	} {

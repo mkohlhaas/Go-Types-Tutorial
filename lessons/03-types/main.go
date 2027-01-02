@@ -40,6 +40,21 @@ func run(w io.Writer) error {
 			abbreviate(types.TypeString(under, quals)))
 	}
 
+	// Type aliases are not new types: types.Alias carries the right-hand
+	// side, and types.Unalias follows a chain of aliases to the first
+	// non-alias type. An alias is identical to the type it names.
+	fmt.Fprintln(w, "\n== aliases ==")
+	for _, name := range []string{"Coordinate", "Label", "Point"} {
+		obj := scope.Lookup(name).(*types.TypeName)
+		if alias, ok := obj.Type().(*types.Alias); ok {
+			fmt.Fprintf(w, "%-10s (*types.Alias) -> %-7s identical to RHS: %v\n",
+				name, types.TypeString(alias.Rhs(), quals),
+				types.Identical(alias, types.Unalias(alias)))
+		} else {
+			fmt.Fprintf(w, "%-10s not an alias (%T)\n", name, obj.Type())
+		}
+	}
+
 	fmt.Fprintln(w, "\n== walking composite types ==")
 	// Rect's underlying type is a *types.Struct: list its fields.
 	rect := scope.Lookup("Rect").Type().(*types.Named).Underlying().(*types.Struct)

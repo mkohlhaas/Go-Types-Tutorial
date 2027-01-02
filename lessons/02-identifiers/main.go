@@ -13,6 +13,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"gotypes-tutorial/internal/load"
 )
@@ -36,6 +37,9 @@ func run(w io.Writer) error {
 	// pkg.Syntax is the slice of *ast.File that were type-checked.
 	// ast.Inspect visits nodes in source order, so output is stable.
 	for _, file := range pkg.Syntax {
+		if ast.IsGenerated(file) {
+			continue // keep the output focused on the hand-written sample
+		}
 		// A token.Pos is just an offset into pkg.Fset and means nothing on
 		// its own; Position turns it into a file, line and column.
 		name := pkg.Fset.Position(file.Pos()).Filename
@@ -76,6 +80,70 @@ func run(w io.Writer) error {
 			}
 			return true
 		})
+	}
+
+	// Implicits holds objects the type checker declares without an
+	// explicit identifier in the source: import names and the per-clause
+	// variables of type switches.
+	fmt.Fprintln(w, "\n== implicit objects (Info.Implicits) ==")
+	for _, file := range pkg.Syntax {
+		if ast.IsGenerated(file) {
+			continue
+		}
+		name := shortName(pkg.Fset.Position(file.Pos()).Filename)
+		fmt.Fprintf(w, "%s:\n", name)
+		ast.Inspect(file, func(n ast.Node) bool {
+			switch n := n.(type) {
+			case *ast.ImportSpec:
+				if obj, ok := info.Implicits[n].(*types.PkgName); ok {
+					fmt.Fprintf(w, "  import   %-8s -> %s\n", obj.Name(), obj.Imported().Path())
+				}
+			case *ast.CaseClause:
+				if obj := info.Implicits[n]; obj != nil {
+					fmt.Fprintf(w, "  case var %-8s type=%s\n",
+						obj.Name(), types.TypeString(obj.Type(), quals))
+				}
+			}
+			return true
+		})
+	}
+
+	// Instances records every generic type or function instantiation,
+	// explicit or inferred from a call site.
+	fmt.Fprintln(w, "\n== generic instantiations (Info.Instances) ==")
+	for _, file := range pkg.Syntax {
+		if ast.IsGenerated(file) {
+			continue
+		}
+		ast.Inspect(file, func(n ast.Node) bool {
+			id, ok := n.(*ast.Ident)
+			if !ok {
+				return true
+			}
+			inst, ok := info.Instances[id]
+			if !ok {
+				return true
+			}
+			args := make([]string, inst.TypeArgs.Len())
+			for i := range args {
+				args[i] = types.TypeString(inst.TypeArgs.At(i), quals)
+			}
+			fmt.Fprintf(w, "  %-2d:%-2d %-8s args=[%s] type=%s\n",
+				pkg.Fset.Position(id.Pos()).Line, pkg.Fset.Position(id.Pos()).Column,
+				id.Name, strings.Join(args, " "), types.TypeString(inst.Type, quals))
+			return true
+		})
+	}
+
+	// InitOrder lists package-level variable initializers in the order
+	// the compiler evaluates them (dependencies first).
+	fmt.Fprintln(w, "\n== package initialization order (Info.InitOrder) ==")
+	for _, init := range info.InitOrder {
+		names := make([]string, len(init.Lhs))
+		for i, v := range init.Lhs {
+			names[i] = v.Name()
+		}
+		fmt.Fprintf(w, "  %-14s = %s\n", strings.Join(names, ", "), types.ExprString(init.Rhs))
 	}
 	return nil
 }

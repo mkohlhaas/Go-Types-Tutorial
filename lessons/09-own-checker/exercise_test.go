@@ -17,6 +17,9 @@ var Trimmed = 1
 	if err != nil {
 		t.Fatalf("checkSource(good): %v", err)
 	}
+	if pkg == nil || info == nil {
+		t.Fatal("checkSource(good) returned nil package or info")
+	}
 	if !pkg.Complete() {
 		t.Error("pkg.Complete() = false, want true")
 	}

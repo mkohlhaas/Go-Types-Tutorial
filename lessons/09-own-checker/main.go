@@ -49,6 +49,13 @@ const badSrc = `package demo
 var Count int = "not a number"
 `
 
+// multiErrSrc has two deliberate type errors.
+const multiErrSrc = `package demo
+
+var A int = "one"
+var B string = 2
+`
+
 func main() {
 	if err := run(os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, "09-own-checker:", err)
@@ -139,6 +146,22 @@ func run(w io.Writer) error {
 		if obj != nil {
 			fmt.Fprintf(w, "  partial info: %s defined as %s\n", id.Name, kindOf(obj))
 		}
+	}
+
+	// Config.Error is called for every type error, not just the first;
+	// Check still returns the first error at the end.
+	fmt.Fprintln(w, "== 6. collecting every error with Config.Error ==")
+	multi, err := parser.ParseFile(fset, "multi.go", multiErrSrc, parser.AllErrors)
+	if err != nil {
+		return err
+	}
+	var collected []error
+	collectConf := types.Config{
+		Error: func(err error) { collected = append(collected, err) },
+	}
+	_, _ = collectConf.Check("example.com/demo", fset, []*ast.File{multi}, &types.Info{})
+	for _, err := range collected {
+		fmt.Fprintf(w, "  error: %v\n", err)
 	}
 	return nil
 }

@@ -61,7 +61,7 @@ func run(w io.Writer) error {
 	scope := pkg.Types.Scope()
 	for _, name := range scope.Names() {
 		obj := scope.Lookup(name)
-		fmt.Fprintf(w, "  %-10s %s\n", name, load.Kind(obj))
+		fmt.Fprintf(w, "  %-13s %s\n", name, load.Kind(obj))
 	}
 	return nil
 }

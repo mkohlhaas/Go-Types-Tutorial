@@ -41,17 +41,17 @@ func run(w io.Writer) error {
 		obj := scope.Lookup(name)
 		switch o := obj.(type) {
 		case *types.Const:
-			fmt.Fprintf(w, "%-10s const   value=%s type=%s\n",
+			fmt.Fprintf(w, "%-13s const   value=%s type=%s\n",
 				o.Name(), o.Val().ExactString(), types.TypeString(o.Type(), qu))
 		case *types.Func:
 			sig := o.Type().(*types.Signature)
-			fmt.Fprintf(w, "%-10s func    %s\n", o.Name(), types.TypeString(sig, qu))
+			fmt.Fprintf(w, "%-13s func    %s\n", o.Name(), types.TypeString(sig, qu))
 		case *types.Var:
-			fmt.Fprintf(w, "%-10s var     type=%s\n", o.Name(), types.TypeString(o.Type(), qu))
+			fmt.Fprintf(w, "%-13s var     type=%s\n", o.Name(), types.TypeString(o.Type(), qu))
 		case *types.TypeName:
-			fmt.Fprintf(w, "%-10s type    %s\n", o.Name(), types.TypeString(o.Type(), qu))
+			fmt.Fprintf(w, "%-13s type    %s\n", o.Name(), types.TypeString(o.Type(), qu))
 		default:
-			fmt.Fprintf(w, "%-10s %-7s %s\n", o.Name(), load.Kind(o), types.TypeString(o.Type(), qu))
+			fmt.Fprintf(w, "%-13s %-7s %s\n", o.Name(), load.Kind(o), types.TypeString(o.Type(), qu))
 		}
 	}
 

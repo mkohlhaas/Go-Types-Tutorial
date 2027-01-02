@@ -27,6 +27,9 @@ func TestExercise08(t *testing.T) {
 	if err != nil {
 		t.Fatalf("instantiateNamed(Stack, int): %v", err)
 	}
+	if inst == nil {
+		t.Fatal("instantiateNamed(Stack, int) returned nil type")
+	}
 	st := inst.Underlying().(*types.Struct)
 	if got, want := types.TypeString(st.Field(0).Type(), nil), "[]int"; got != want {
 		t.Errorf("Stack[int] field type = %q, want %q", got, want)

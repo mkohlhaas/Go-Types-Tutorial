@@ -12,22 +12,25 @@
 
 ## Key APIs
 
-`types.Object`, `types.Scope.Names`, `Scope.Lookup`, `Scope.Parent`,
-`Info.Scopes`, `*types.Const.Val`, `constant.Value.ExactString`,
-`*types.Signature`.
+[`types.Object`](https://pkg.go.dev/go/types#Object), [`types.Scope.Names`](https://pkg.go.dev/go/types#Scope.Names), [`Scope.Lookup`](https://pkg.go.dev/go/types#Scope.Lookup), [`Scope.Parent`](https://pkg.go.dev/go/types#Scope.Parent),
+[`Info.Scopes`](https://pkg.go.dev/go/types#Info.Scopes), [`*types.Const.Val`](https://pkg.go.dev/go/types#Const.Val), [`constant.Value.ExactString`](https://pkg.go.dev/go/constant#Value.ExactString),
+[`*types.Signature`](https://pkg.go.dev/go/types#Signature).
 
 ## What the output shows
 
 ```text
 == package scope, detailed ==
-Circle     type    Circle
-Counter    type    Counter
-Draw       func    func(w io.Writer, shapes ...Shape) error
-Join       var     type=func(elems []string, sep string) string
-MaxShapes  const   value=16 type=untyped int
-Pi         const   value=314159/100000 type=untyped float
-Stack      type    Stack[T any]
-Sum        func    func[T Number](xs ...T) T
+Circle        type    Circle
+Coordinate    type    Coordinate
+Counter       type    Counter
+DefaultStack  var     type=Stack[int]
+DescribeShape func    func(s Shape) string
+Draw          func    func(w io.Writer, shapes ...Shape) error
+Join          var     type=func(elems []string, sep string) string
+MaxShapes     const   value=16 type=untyped int
+Pi            const   value=314159/100000 type=untyped float
+Stack         type    Stack[T any]
+Sum           func    func[T Number](xs ...T) T
 ...
 
 == inner scopes (excluding the package scope) ==
@@ -38,7 +41,7 @@ line  10 col  1 (file scope):
 line 31 col  1 (block/function scope):
     p        var   Point
 ...
-line 106 col  1 (block/function scope):
+line 115 col  6 (block/function scope):
     T        type  T
     s        var   *Stack[T]
     v        var   T
@@ -75,3 +78,13 @@ make exercise-04-objects-scopes
 
 Exercise files use the `exercise` build tag, so `make test` ignores them until
 you opt in.
+
+<details>
+<summary>Hints</summary>
+
+- `scope.Names()` is already sorted; type-switch on `scope.Lookup(name)` to
+  keep only `*types.Var` or only `*types.Const`.
+- `constExactValue` returns `c.Val().ExactString()` and `true` for a
+  `*types.Const`, and `"", false` for anything else.
+
+</details>

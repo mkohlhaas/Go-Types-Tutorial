@@ -22,13 +22,25 @@ func TestRun(t *testing.T) {
 		"fmt          path=fmt",
 		"strings      path=strings",
 		"package scope:",
-		"  Draw       func",
-		"  Pi         const",
-		"  Stack      type",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("output missing %q", want)
 		}
+	}
+
+	// Check a few package-scope entries regardless of column alignment.
+	scopeKinds := map[string]string{"Draw": "func", "Pi": "const", "Stack": "type", "Coordinate": "type"}
+	for _, line := range strings.Split(out, "\n") {
+		fields := strings.Fields(line)
+		if len(fields) != 2 {
+			continue
+		}
+		if want, ok := scopeKinds[fields[0]]; ok && fields[1] == want {
+			delete(scopeKinds, fields[0])
+		}
+	}
+	for name, kind := range scopeKinds {
+		t.Errorf("package scope missing %s (%s)", name, kind)
 	}
 
 	// Imports must be listed in sorted order.

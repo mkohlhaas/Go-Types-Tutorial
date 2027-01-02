@@ -17,10 +17,10 @@ explains that setup in detail.
 
 ## Key APIs
 
-`Info.Selections`, `*types.Selection`, `Selection.Kind` (`types.FieldVal`,
-`types.MethodVal`, `types.MethodExpr`), `Selection.Recv`, `Selection.Obj`,
-`Selection.Index`, `Selection.Indirect`, `Selection.Type`,
-`types.ExprString`.
+[`Info.Selections`](https://pkg.go.dev/go/types#Info.Selections), [`*types.Selection`](https://pkg.go.dev/go/types#Selection), [`Selection.Kind`](https://pkg.go.dev/go/types#Selection.Kind) ([`types.FieldVal`](https://pkg.go.dev/go/types#FieldVal),
+[`types.MethodVal`](https://pkg.go.dev/go/types#MethodVal), [`types.MethodExpr`](https://pkg.go.dev/go/types#MethodExpr)), [`Selection.Recv`](https://pkg.go.dev/go/types#Selection.Recv), [`Selection.Obj`](https://pkg.go.dev/go/types#Selection.Obj),
+[`Selection.Index`](https://pkg.go.dev/go/types#Selection.Index), [`Selection.Indirect`](https://pkg.go.dev/go/types#Selection.Indirect), [`Selection.Type`](https://pkg.go.dev/go/types#Selection.Type),
+[`types.ExprString`](https://pkg.go.dev/go/types#ExprString).
 
 ## What the output shows
 
@@ -72,3 +72,15 @@ make exercise-07-selections
 
 Exercise files use the `exercise` build tag, so `make test` ignores them until
 you opt in.
+
+<details>
+<summary>Hints</summary>
+
+- Use `ast.Inspect` to find `*ast.SelectorExpr` nodes, then look up
+  `info.Selections[selExpr]`. Always guard against `nil` (qualified
+  identifiers such as `pkg.Name` have no `Selection`).
+- Increment a `map[types.SelectionKind]int` keyed by `sel.Kind()`.
+- A selection is promoted when `len(sel.Index()) > 1`: the index path steps
+  through at least one embedded field.
+
+</details>

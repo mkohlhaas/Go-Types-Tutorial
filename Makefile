@@ -39,12 +39,24 @@ lessons: ## Run every lesson in order (output discarded)
 	done
 	@echo "all lessons ran"
 
-exercises: ## Run every exercise test (stubs fail until implemented)
-	@for lesson in $(LESSONS); do \
+exercises: ## Run every exercise test and print a pass/fail summary
+	@failed=""; \
+	for lesson in $(LESSONS); do \
 		echo "==> $$lesson"; \
-		$(GO) test -tags exercise ./lessons/$$lesson || exit 1; \
-	done
-	@echo "all exercises passed"
+		if $(GO) test -tags exercise ./lessons/$$lesson; then \
+			echo "PASS $$lesson"; \
+		else \
+			echo "FAIL $$lesson"; \
+			failed="$$failed $$lesson"; \
+		fi; \
+	done; \
+	if [ -n "$$failed" ]; then \
+		echo; \
+		echo "unsolved exercises:$$failed"; \
+		exit 1; \
+	fi; \
+	echo; \
+	echo "all exercises passed"
 
 generate: ## Regenerate sample/zz_generated_string.go via lesson 10
 	$(GO) run ./lessons/10-codegen > /dev/null

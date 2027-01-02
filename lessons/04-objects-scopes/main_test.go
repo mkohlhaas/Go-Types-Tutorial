@@ -15,10 +15,10 @@ func TestRun(t *testing.T) {
 
 	for _, want := range []string{
 		"== package scope, detailed ==",
-		"Pi         const   value=314159/100000 type=untyped float",
-		"Draw       func    func(w io.Writer, shapes ...Shape) error",
-		"Join       var     type=func(elems []string, sep string) string",
-		"Point      type    Point",
+		"Pi            const   value=314159/100000 type=untyped float",
+		"Draw          func    func(w io.Writer, shapes ...Shape) error",
+		"Join          var     type=func(elems []string, sep string) string",
+		"Point         type    Point",
 		"== inner scopes (excluding the package scope) ==",
 		"(file scope):",
 		"(block/function scope):",

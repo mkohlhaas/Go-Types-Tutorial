@@ -23,3 +23,10 @@ func convertibleBothWays(a, b types.Type) bool {
 	// TODO: use types.ConvertibleTo in both directions.
 	return false
 }
+
+// aliasTarget returns the type that alias t refers to, with any chain of
+// aliases resolved, or nil if t is not an alias.
+func aliasTarget(t types.Type) types.Type {
+	// TODO: type-assert t to *types.Alias and call types.Unalias.
+	return nil
+}

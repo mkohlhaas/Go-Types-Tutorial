@@ -13,9 +13,10 @@
 
 ## Key APIs
 
-`*types.Interface`, `Interface.Complete`, `Interface.NumMethods`,
-`Interface.Method`, `types.Implements`, `types.AssignableTo`,
-`types.Universe.Lookup`, `types.Satisfies`.
+[`*types.Interface`](https://pkg.go.dev/go/types#Interface), [`Interface.NumMethods`](https://pkg.go.dev/go/types#Interface.NumMethods), [`Interface.Method`](https://pkg.go.dev/go/types#Interface.Method),
+[`types.Implements`](https://pkg.go.dev/go/types#Implements), [`types.AssignableTo`](https://pkg.go.dev/go/types#AssignableTo),
+[`types.Universe.Lookup`](https://pkg.go.dev/go/types#Scope.Lookup), [`types.Satisfies`](https://pkg.go.dev/go/types#Satisfies),
+[`types.Instantiate`](https://pkg.go.dev/go/types#Instantiate).
 
 ## What the output shows
 
@@ -75,3 +76,12 @@ make exercise-06-interfaces
 
 Exercise files use the `exercise` build tag, so `make test` ignores them until
 you opt in.
+
+<details>
+<summary>Hints</summary>
+
+- Loop `iface.NumMethods()` and call `iface.Method(i).Name()`.
+- `allSatisfy` returns `false` as soon as `types.Satisfies(t, constraint)`
+  is false; return `true` if the loop finishes.
+
+</details>

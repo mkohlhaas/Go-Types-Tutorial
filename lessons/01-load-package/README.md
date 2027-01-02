@@ -12,26 +12,30 @@
 
 ## Key APIs
 
-`packages.Load`, `packages.Config.Mode`, `packages.Package.Types`,
-`.Syntax`, `.Fset`, `.Imports`, `.TypesSizes`, `types.Package.Scope`,
-`types.Scope.Names`, `types.Scope.Lookup`.
+[`packages.Load`](https://pkg.go.dev/golang.org/x/tools/go/packages#Load), [`packages.Config.Mode`](https://pkg.go.dev/golang.org/x/tools/go/packages#Config.Mode), [`packages.Package.Types`](https://pkg.go.dev/golang.org/x/tools/go/packages#Package.Types),
+[`.Syntax`](https://pkg.go.dev/golang.org/x/tools/go/packages#Package.Syntax), [`.Fset`](https://pkg.go.dev/golang.org/x/tools/go/packages#Package.Fset), [`.Imports`](https://pkg.go.dev/golang.org/x/tools/go/packages#Package.Imports), [`.TypesSizes`](https://pkg.go.dev/golang.org/x/tools/go/packages#Package.TypesSizes), [`types.Package.Scope`](https://pkg.go.dev/go/types#Package.Scope),
+[`types.Scope.Names`](https://pkg.go.dev/go/types#Scope.Names), [`types.Scope.Lookup`](https://pkg.go.dev/go/types#Scope.Lookup).
 
 ## What the output shows
 
 ```text
 name:        sample
 import path: gotypes-tutorial/sample
-files:       1
+files:       2
 sizes:       int=8 bytes, pointer=8 bytes
 imports:
   fmt          path=fmt
   io           path=io
   strings      path=strings
 package scope:
-  Circle     type
-  Counter    type
-  Draw       func
+  Circle        type
+  Coordinate    type
+  Counter       type
   ...
+```
+
+The two files are `sample.go` and the generated `zz_generated_string.go`
+written by lesson 10.
 ```
 
 `packages.Load` does the work `go/build` and `go list` used to require:
@@ -59,3 +63,12 @@ make exercise-01-load-package
 
 Exercise files use the `exercise` build tag, so `make test` ignores them until
 you opt in.
+
+<details>
+<summary>Hints</summary>
+
+- `pkg.Imports` is a map keyed by import path; collect the keys into a slice
+  and call `slices.Sort`.
+- `pkg.Types.Scope().Names()` already returns names in sorted order.
+
+</details>

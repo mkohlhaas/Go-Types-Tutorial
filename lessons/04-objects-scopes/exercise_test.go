@@ -16,7 +16,7 @@ func TestExercise04(t *testing.T) {
 	}
 	scope := pkg.Types.Scope()
 
-	if got, want := varsInScope(scope), []string{"Join", "Origin"}; !reflect.DeepEqual(got, want) {
+	if got, want := varsInScope(scope), []string{"DefaultStack", "Join", "Origin", "Total"}; !reflect.DeepEqual(got, want) {
 		t.Errorf("varsInScope() = %v, want %v", got, want)
 	}
 	if got, want := constsInScope(scope), []string{"MaxShapes", "Pi"}; !reflect.DeepEqual(got, want) {

@@ -14,11 +14,11 @@
 
 ## Key APIs
 
-`*types.Named.TypeParams`, `Named.TypeArgs`, `*types.TypeParam`,
-`TypeParam.Constraint`, `types.Instantiate`, `*types.Signature.TypeParams`,
-`*types.Interface`, `Interface.IsMethodSet`, `Interface.NumEmbeddeds`,
-`Interface.EmbeddedType`, `*types.Union`, `Union.Term`, `UnionTerm.Tilde`,
-`types.Satisfies`.
+[`*types.Named.TypeParams`](https://pkg.go.dev/go/types#Named.TypeParams), [`Named.TypeArgs`](https://pkg.go.dev/go/types#Named.TypeArgs), [`*types.TypeParam`](https://pkg.go.dev/go/types#TypeParam),
+[`TypeParam.Constraint`](https://pkg.go.dev/go/types#TypeParam.Constraint), [`types.Instantiate`](https://pkg.go.dev/go/types#Instantiate), [`*types.Signature.TypeParams`](https://pkg.go.dev/go/types#Signature.TypeParams),
+[`*types.Interface`](https://pkg.go.dev/go/types#Interface), [`Interface.IsMethodSet`](https://pkg.go.dev/go/types#Interface.IsMethodSet), [`Interface.NumEmbeddeds`](https://pkg.go.dev/go/types#Interface.NumEmbeddeds),
+[`Interface.EmbeddedType`](https://pkg.go.dev/go/types#Interface.EmbeddedType), [`*types.Union`](https://pkg.go.dev/go/types#Union), [`Union.Term`](https://pkg.go.dev/go/types#Union.Term), [`UnionTerm.Tilde`](https://pkg.go.dev/go/types#Term.Tilde),
+[`types.Satisfies`](https://pkg.go.dev/go/types#Satisfies).
 
 ## What the output shows
 
@@ -84,3 +84,15 @@ make exercise-08-generics
 
 Exercise files use the `exercise` build tag, so `make test` ignores them until
 you opt in.
+
+<details>
+<summary>Hints</summary>
+
+- `named.TypeParams()` has `Len()` and `At(i)`; use `tp.Obj().Name()`.
+- `instantiateNamed` calls `types.Instantiate(nil, named, args, true)`,
+  returns the error if any, and type-asserts the result to `*types.Named`.
+- For `constraintTerms`, loop `NumEmbeddeds()`, type-assert `EmbeddedType(i)`
+  to `*types.Union`, then loop `union.Len()`/`union.Term(j)`; prepend `"~"`
+  when `term.Tilde()` is true and format the term with `types.TypeString`.
+
+</details>

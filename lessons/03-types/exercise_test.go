@@ -44,4 +44,16 @@ func TestExercise03(t *testing.T) {
 	if got := fieldNames(counter); len(got) != 0 {
 		t.Errorf("fieldNames(Counter) = %v, want none", got)
 	}
+
+	coord := scope.Lookup("Coordinate").Type()
+	if got := aliasTarget(coord); got == nil || !types.Identical(got, point) {
+		t.Errorf("aliasTarget(Coordinate) = %v, want the same type as Point", got)
+	}
+	label := scope.Lookup("Label").Type()
+	if got := aliasTarget(label); got == nil || !types.Identical(got, types.Typ[types.String]) {
+		t.Errorf("aliasTarget(Label) = %v, want the same type as string", got)
+	}
+	if got := aliasTarget(point); got != nil {
+		t.Errorf("aliasTarget(Point) = %v, want nil (not an alias)", got)
+	}
 }

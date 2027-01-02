@@ -33,6 +33,13 @@ func (p Point) String() string { return fmt.Sprintf("(%.1f, %.1f)", p.X, p.Y) }
 // Area satisfies Shape; a point has no area.
 func (p Point) Area() float64 { return 0 }
 
+// Coordinate is an alias for Point, not a new type: Coordinate and Point
+// are identical. go/types represents it as a *types.Alias.
+type Coordinate = Point
+
+// Label is an alias for the predeclared string type.
+type Label = string
+
 // Origin is a package-level variable.
 var Origin = Point{}
 
@@ -136,6 +143,14 @@ func Sum[T Number](xs ...T) T {
 	return total
 }
 
+// DefaultStack is a concrete Stack[int], so the type checker records an
+// implicit instantiation of Stack in types.Info.Instances.
+var DefaultStack = Stack[int]{}
+
+// Total calls Sum with inferred type arguments; the call is recorded in
+// types.Info.Instances and its initializer in types.Info.InitOrder.
+var Total = Sum(1, 2, 3)
+
 // Draw writes a one-line description of each shape to w and stops at
 // the first write error.
 func Draw(w io.Writer, shapes ...Shape) error {
@@ -145,6 +160,19 @@ func Draw(w io.Writer, shapes ...Shape) error {
 		}
 	}
 	return nil
+}
+
+// DescribeShape reports the concrete shape behind s using a type switch,
+// so types.Info.Implicits records a per-case variable for each clause.
+func DescribeShape(s Shape) string {
+	switch v := s.(type) {
+	case Point:
+		return fmt.Sprintf("point at %s", v)
+	case Circle:
+		return fmt.Sprintf("circle at %s", v.Center)
+	default:
+		return fmt.Sprintf("shape %s", v)
+	}
 }
 
 // Join is a package-level variable holding a function value.

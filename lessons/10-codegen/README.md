@@ -13,9 +13,9 @@
 
 ## Key APIs
 
-`packages.Package.Syntax`, `Info.Defs`, `*ast.GenDecl`, `*ast.TypeSpec`,
-`CommentGroup.List`, `*types.Struct`, `Struct.Field`, `*types.Pointer`,
-`*types.Slice`, `*types.Interface`, `types.Basic.Info`, `format.Source`.
+[`packages.Package.Syntax`](https://pkg.go.dev/golang.org/x/tools/go/packages#Package.Syntax), [`Info.Defs`](https://pkg.go.dev/go/types#Info.Defs), [`*ast.GenDecl`](https://pkg.go.dev/go/ast#GenDecl), [`*ast.TypeSpec`](https://pkg.go.dev/go/ast#TypeSpec),
+[`CommentGroup.List`](https://pkg.go.dev/go/ast#CommentGroup.List), [`*types.Struct`](https://pkg.go.dev/go/types#Struct), [`Struct.Field`](https://pkg.go.dev/go/types#Struct.Field), [`*types.Pointer`](https://pkg.go.dev/go/types#Pointer),
+[`*types.Slice`](https://pkg.go.dev/go/types#Slice), [`*types.Interface`](https://pkg.go.dev/go/types#Interface), [`types.Basic.Info`](https://pkg.go.dev/go/types#Basic.Info), [`format.Source`](https://pkg.go.dev/go/format#Source).
 
 ## How it works
 
@@ -89,3 +89,16 @@ make exercise-10-codegen
 
 Exercise files use the `exercise` build tag, so `make test` ignores them until
 you opt in.
+
+<details>
+<summary>Hints</summary>
+
+- `markedTypeNames` mirrors the collection step in `generate`: walk
+  `pkg.Syntax` declarations and type specs, reuse `hasMarker` on `ts.Doc`
+  (falling back to `gd.Doc`), and confirm the defined type's underlying type
+  is `*types.Struct`.
+- `verbForType` switches on `t.Underlying()`: interface → `%v`, pointer or
+  slice → `%s`, `*types.Basic` with `types.IsString` → `%q`, everything else
+  → `%v`.
+
+</details>

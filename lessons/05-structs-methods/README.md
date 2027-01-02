@@ -12,9 +12,9 @@
 
 ## Key APIs
 
-`*types.Struct`, `Struct.NumFields`, `Struct.Field`, `Struct.Tag`,
-`Var.Embedded`, `types.NewMethodSet`, `MethodSet.Len`, `MethodSet.At`,
-`types.LookupFieldOrMethod`, `Signature.Recv`.
+[`*types.Struct`](https://pkg.go.dev/go/types#Struct), [`Struct.NumFields`](https://pkg.go.dev/go/types#Struct.NumFields), [`Struct.Field`](https://pkg.go.dev/go/types#Struct.Field), [`Struct.Tag`](https://pkg.go.dev/go/types#Struct.Tag),
+[`Var.Embedded`](https://pkg.go.dev/go/types#Var.Embedded), [`types.NewMethodSet`](https://pkg.go.dev/go/types#NewMethodSet), [`MethodSet.Len`](https://pkg.go.dev/go/types#MethodSet.Len), [`MethodSet.At`](https://pkg.go.dev/go/types#MethodSet.At),
+[`types.LookupFieldOrMethod`](https://pkg.go.dev/go/types#LookupFieldOrMethod), [`Signature.Recv`](https://pkg.go.dev/go/types#Signature.Recv).
 
 ## What the output shows
 
@@ -79,3 +79,13 @@ make exercise-05-structs-methods
 
 Exercise files use the `exercise` build tag, so `make test` ignores them until
 you opt in.
+
+<details>
+<summary>Hints</summary>
+
+- `types.NewMethodSet(t)` has `Len()` and `At(i)`; each selection's
+  `Obj().Name()` is the method name.
+- For `fieldTags`, type-assert `t.Underlying()` to `*types.Struct`, loop
+  `NumFields()`, and pair `Field(i).Name()` with `Tag(i)`.
+
+</details>
